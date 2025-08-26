@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Script Konten Affiliate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        /* Dark Mode Scrollbar */
+        html.dark ::-webkit-scrollbar-track { background: #2d3748; }
+        html.dark ::-webkit-scrollbar-thumb { background: #718096; }
+        html.dark ::-webkit-scrollbar-thumb:hover { background: #a0aec0; }
+
+        /* Soft Mode Styles */
+        html.soft {
+            --bg-body: #f5f5f4; /* stone-100 */
+            --bg-card: #ffffff; /* white */
+            --bg-input: #fafaf9; /* stone-50 */
+            --text-primary: #292524; /* stone-800 */
+            --text-secondary: #57534e; /* stone-600 */
+            --border-color: #d6d3d1; /* stone-300 */
+        }
+        html.soft body { background-color: var(--bg-body); color: var(--text-primary); }
+        html.soft header h1 { color: #1c1917; }
+        html.soft header p { color: var(--text-secondary); }
+        html.soft main, html.soft .animate-fade-in { background-color: var(--bg-card); }
+        html.soft label { color: #1c1917; }
+        html.soft input, html.soft select { background-color: var(--bg-input); border-color: var(--border-color); color: var(--text-primary); }
+        html.soft input::placeholder { color: #a8a29e; }
+        html.soft .script-text { color: var(--text-primary); }
+        html.soft ::-webkit-scrollbar-track { background: #e7e5e4; }
+        html.soft ::-webkit-scrollbar-thumb { background: #a8a29e; }
+        html.soft ::-webkit-scrollbar-thumb:hover { background: #78716c; }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #09f;
+            animation: spin 1s ease infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        
+        <header class="text-center mb-8 md:mb-12 relative">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">GENERATOR SCRIPT KONTEN AFFILIATE</h1>
+            <p class="text-md md:text-lg text-gray-600 dark:text-gray-400 mt-2">Buat script konten affiliate dalam hitungan detik.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">by: digital corner</p>
+            
+            <button id="theme-toggle" type="button" class="absolute top-0 right-0 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 10.607a1 1 0 011.414 0l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM1 11a1 1 0 100-2H0a1 1 0 100 2h1z"></path></svg>
+                <svg id="theme-toggle-soft-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.564-1.85A6.01 6.01 0 0110 4.455v.002a6.01 6.01 0 014.104 1.722 6.012 6.012 0 011.564 1.85 6.012 6.012 0 01-1.564 4.223A6.01 6.01 0 0110 15.545v-.002a6.01 6.01 0 01-4.104-1.722A6.012 6.012 0 014.332 8.027z" clip-rule="evenodd"></path></svg>
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            </button>
+        </header>
+
+        <main class="max-w-4xl mx-auto bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-lg">
+            <form id="generator-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="nama-produk" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nama Produk</label>
+                            <input type="text" id="nama-produk" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="Contoh: Panci Listrik Serbaguna" required>
+                        </div>
+                        <div>
+                            <label for="link-produk" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Link Produk</label>
+                            <input type="url" id="link-produk" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="https://shopee.co.id/..." required>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label for="gaya-bahasa" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Gaya Bahasa</label>
+                            <select id="gaya-bahasa" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                                <option value="persuasif">Persuasif & Menjual</option>
+                                <option value="edukasi">Edukasi & Informatif</option>
+                                <option value="storytelling">Storytelling</option>
+                                <option value="lucu">Lucu & Menghibur</option>
+                                <option value="fomo">FOMO (Fear of Missing Out)</option>
+                                <option value="soft-selling">Soft Selling</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="panjang-tulisan" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Panjang Tulisan</label>
+                                <select id="panjang-tulisan" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                                    <option value="pendek">Pendek (~30s)</option>
+                                    <option value="sedang">Sedang (~60s)</option>
+                                    <option value="panjang">Panjang (~90s)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="jumlah-hasil" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Jumlah Hasil</label>
+                                <select id="jumlah-hasil" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <button type="submit" id="generate-btn" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-3 text-center dark:bg-blue-500 dark:hover:bg-blue-600 dark:focus:ring-blue-800 transition-transform transform hover:scale-105">
+                        Buatkan Script Sekarang!
+                    </button>
+                    <button type="button" id="reset-btn" class="w-full text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-3 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800 transition-transform transform hover:scale-105">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <section id="hasil-script" class="max-w-4xl mx-auto mt-8 md:mt-12">
+            <!-- Hasil akan muncul di sini -->
+        </section>
+    </div>
+
+    <script>
+        // --- SELEKSI ELEMEN DOM ---
+        const form = document.getElementById('generator-form');
+        const generateBtn = document.getElementById('generate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const hasilContainer = document.getElementById('hasil-script');
+        const namaProdukInput = document.getElementById('nama-produk');
+        const linkProdukInput = document.getElementById('link-produk');
+        const gayaBahasaSelect = document.getElementById('gaya-bahasa');
+        const panjangTulisanSelect = document.getElementById('panjang-tulisan');
+        const jumlahHasilSelect = document.getElementById('jumlah-hasil');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        const themeToggleSoftIcon = document.getElementById('theme-toggle-soft-icon');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+
+        // --- LOGIKA TEMA UI ---
+        const themes = ['light', 'soft', 'dark'];
+        const icons = [themeToggleLightIcon, themeToggleSoftIcon, themeToggleDarkIcon];
+
+        function applyTheme(theme) {
+            document.documentElement.classList.remove(...themes);
+            document.documentElement.classList.add(theme);
+            localStorage.setItem('color-theme', theme);
+            icons.forEach((icon, index) => {
+                icon.classList.toggle('hidden', themes[index] !== theme);
+            });
+        }
+
+        const savedTheme = localStorage.getItem('color-theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = localStorage.getItem('color-theme') || 'light';
+            const currentIndex = themes.indexOf(currentTheme);
+            const nextIndex = (currentIndex + 1) % themes.length;
+            applyTheme(themes[nextIndex]);
+        });
+        
+        // --- FUNGSI HELPER ---
+        const base64ToArrayBuffer = (base64) => {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        };
+        const pcmToWav = (pcmData, sampleRate) => {
+            const numChannels = 1;
+            const bytesPerSample = 2; // 16-bit
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcmData.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+            view.setUint32(0, 0x52494646, false); view.setUint32(4, 36 + dataSize, true); view.setUint32(8, 0x57415645, false);
+            view.setUint32(12, 0x666d7420, false); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true); view.setUint32(28, byteRate, true); view.setUint16(32, blockAlign, true); view.setUint16(34, bytesPerSample * 8, true);
+            view.setUint32(36, 0x64617461, false); view.setUint32(40, dataSize, true);
+            for (let i = 0; i < pcmData.length; i++) { view.setInt16(44 + i * 2, pcmData[i], true); }
+            return new Blob([view], { type: 'audio/wav' });
+        };
+
+        // --- FUNGSI GENERATOR UTAMA (MENGGUNAKAN AI) ---
+        async function generateFullScript(productName, productLink, style, length) {
+            const marketplace = productLink.includes('shopee.co.id') ? 'Shopee' : productLink.includes('tiktok.com') ? 'TikTok' : 'Online';
+            const durationMap = { pendek: '30 detik', sedang: '60 detik', panjang: '90 detik' };
+
+            const prompt = `
+                Anda adalah seorang copywriter ahli untuk konten afiliasi di platform ${marketplace}. Buat sebuah script video singkat yang lengkap, natural, dan siap pakai dalam Bahasa Indonesia.
+
+                **Detail Permintaan:**
+                - **Nama Produk:** "${productName}"
+                - **Gaya Bahasa:** "${style}"
+                - **Panjang Script:** "${length}" (untuk target durasi video sekitar ${durationMap[length]})
+                - **Platform Target:** "${marketplace}"
+
+                **Instruksi Penting:**
+                1.  **Struktur Alur:** Buat script sebagai satu paragraf yang mengalir. Mulai dengan hook yang menarik, lanjutkan dengan masalah yang relevan dengan produk, tawarkan produk sebagai solusi, sebutkan satu fitur unggulan secara natural, dan akhiri dengan Call to Action (CTA) yang sesuai untuk platform ${marketplace} (contoh: "klik keranjang kuning", "cek link di bio", "beli sekarang di showcase aku").
+                2.  **JANGAN GUNAKAN LABEL:** Jangan pernah menulis label seperti "[HOOK]", "[PROBLEM]", "[CTA]", atau sejenisnya di dalam hasil akhir.
+                3.  **Relevansi:** Pastikan seluruh isi script, terutama masalah yang diangkat dan hook, sangat relevan dengan nama produk yang diberikan.
+                4.  **Bahasa Natural:** Gunakan bahasa sehari-hari yang tidak kaku seperti robot.
+
+                **Contoh Output (untuk produk 'Panci Listrik Serbaguna' di Shopee):**
+                "Nyesel banget baru tau ada panci listrik serbaguna ini! Capek kan jadi anak kos yang repot masak dengan alat seadanya? Nah, panci ini solusinya! Bisa buat rebus, goreng, sampai ngukus, praktis banget. Bahannya premium dan anti lengket lho. Jangan sampai kehabisan, langsung klik keranjang kuning sekarang juga!"
+
+                **Tugas Anda:**
+                Sekarang, buatkan script baru berdasarkan detail permintaan di atas.
+            `;
+
+            const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (result.candidates && result.candidates[0].content.parts[0].text) {
+                    return result.candidates[0].content.parts[0].text.trim();
+                }
+                return "Maaf, terjadi kesalahan saat membuat script. Coba lagi.";
+            } catch (error) {
+                console.error("Script generation failed:", error);
+                return "Gagal terhubung ke layanan AI. Periksa koneksi Anda.";
+            }
+        }
+
+        async function generateImage(productName) {
+            const prompt = `Professional product photography of "${productName}", clean white background, high resolution, commercial style, bright lighting.`;
+            const payload = { instances: { prompt }, parameters: { "sampleCount": 1 } };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                    return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                }
+                return 'https://placehold.co/600x400/e2e8f0/e2e8f0?text=';
+            } catch (error) {
+                console.error("Image generation failed:", error);
+                return 'https://placehold.co/600x400/e2e8f0/e2e8f0?text=';
+            }
+        }
+
+        async function generateAudio(scriptText) {
+            const payload = {
+                contents: [{ parts: [{ text: `Say in a friendly and persuasive tone: ${scriptText}` }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    return URL.createObjectURL(wavBlob);
+                }
+                return null;
+            } catch (error) {
+                console.error("Audio generation failed:", error);
+                return null;
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const namaProduk = namaProdukInput.value.trim();
+            const linkProduk = linkProdukInput.value.trim();
+            if (!namaProduk || !linkProduk) {
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50';
+                modal.innerHTML = `<div class="bg-white dark:bg-gray-700 rounded-lg p-6 text-center shadow-xl"><p class="mb-4">Nama produk dan link tidak boleh kosong!</p><button onclick="this.parentElement.parentElement.remove()" class="bg-blue-500 text-white px-4 py-2 rounded">OK</button></div>`;
+                document.body.appendChild(modal);
+                return;
+            }
+
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '<div class="spinner mx-auto"></div>';
+            hasilContainer.innerHTML = '';
+
+            const jumlahHasil = parseInt(jumlahHasilSelect.value, 10);
+            for (let i = 0; i < jumlahHasil; i++) {
+                const cardId = `card-${Date.now()}-${i}`;
+                const cardHTML = `
+                    <div id="${cardId}" class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden mb-6 animate-fade-in">
+                        <div class="md:flex">
+                            <div class="md:flex-shrink-0 w-full md:w-48 h-48 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                <div class="spinner"></div>
+                            </div>
+                            <div class="p-6 flex-grow min-w-0">
+                                <p class="script-text text-gray-700 dark:text-gray-300">Membuat script...</p>
+                                <div class="mt-4 flex items-center space-x-3">
+                                    <button class="listen-btn p-2 rounded-full bg-blue-500 text-white hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled title="Dengarkan Skrip"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" /></svg></button>
+                                    <button class="download-btn p-2 rounded-full bg-green-500 text-white hover:bg-green-600 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled title="Download Audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg></button>
+                                    <button class="copy-btn p-2 rounded-full bg-gray-500 text-white hover:bg-gray-600" title="Salin Script"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg></button>
+                                    <audio class="audio-player hidden"></audio>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                hasilContainer.insertAdjacentHTML('beforeend', cardHTML);
+
+                const cardElement = document.getElementById(cardId);
+                const scriptTextElement = cardElement.querySelector('.script-text');
+                const imageContainer = cardElement.querySelector('.md\\:flex-shrink-0');
+                const listenBtn = cardElement.querySelector('.listen-btn');
+                const downloadBtn = cardElement.querySelector('.download-btn');
+                const audioPlayer = cardElement.querySelector('.audio-player');
+
+                // Generate script first
+                const script = await generateFullScript(namaProduk, linkProduk, gayaBahasaSelect.value, panjangTulisanSelect.value);
+                scriptTextElement.textContent = script;
+                
+                // Generate image and audio in parallel
+                generateImage(namaProduk).then(imageUrl => {
+                    imageContainer.innerHTML = `<img class="h-48 w-full object-cover md:w-48" src="${imageUrl}" alt="Visual untuk ${namaProduk}">`;
+                });
+
+                generateAudio(script).then(audioUrl => {
+                    if (audioUrl) {
+                        audioPlayer.src = audioUrl;
+                        listenBtn.disabled = false;
+                        downloadBtn.disabled = false;
+                    } else {
+                        listenBtn.title = "Audio tidak tersedia";
+                        downloadBtn.title = "Audio tidak tersedia";
+                    }
+                });
+            }
+
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = 'Buatkan Script Sekarang!';
+        });
+
+        resetBtn.addEventListener('click', () => {
+            hasilContainer.innerHTML = '';
+            form.reset();
+        });
+
+        hasilContainer.addEventListener('click', (e) => {
+            const button = e.target.closest('button');
+            if (!button) return;
+
+            const card = button.closest('.animate-fade-in');
+            const scriptText = card.querySelector('.script-text').textContent;
+            const audioPlayer = card.querySelector('.audio-player');
+
+            if (button.classList.contains('copy-btn')) {
+                navigator.clipboard.writeText(scriptText).then(() => {
+                    const originalIcon = button.innerHTML;
+                    button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+                    setTimeout(() => { button.innerHTML = originalIcon; }, 2000);
+                });
+            } else if (button.classList.contains('listen-btn')) {
+                audioPlayer.play();
+            } else if (button.classList.contains('download-btn')) {
+                const a = document.createElement('a');
+                a.href = audioPlayer.src;
+                a.download = `script_${namaProdukInput.value.replace(/\s+/g, '_')}.wav`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
